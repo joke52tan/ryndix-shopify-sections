@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — 3 Free Shopify Sections</title>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#14201a; background:#fff; }
+  .demo-bar { background:#14201a; color:#fff; text-align:center; padding:12px 16px; font-size:14px; }
+  .demo-bar strong { color:#8fd3ae; }
+  .demo-label { max-width:980px; margin:34px auto 0; padding:0 20px; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#1b6b4a; }
+  /* --- Section 1: compare table (same CSS as the Liquid file) --- */
+  .ryndix-compare { padding: 20px 20px 48px; --rc-accent:#1b6b4a; }
+  .ryndix-compare__inner { max-width: 860px; margin: 0 auto; }
+  .ryndix-compare__heading { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: center; }
+  .ryndix-compare__sub { margin: 0 0 28px; text-align: center; opacity: .75; }
+  .ryndix-compare__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ryndix-compare__table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
+  .ryndix-compare__table th, .ryndix-compare__table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.1); vertical-align: top; }
+  .ryndix-compare__table thead th { font-size: 16px; border-bottom: 2px solid rgba(0,0,0,.15); }
+  .ryndix-compare__ours-head { color: var(--rc-accent); }
+  .ryndix-compare__ours { background: rgba(27,107,74,.07); font-weight: 600; }
+  .ryndix-compare__mark { color: var(--rc-accent); font-weight: 700; margin-right: 6px; }
+  .ryndix-compare__mark--no { color: rgba(0,0,0,.35); }
+  .ryndix-compare__footnote { font-size: 13px; opacity: .65; margin-top: 14px; }
+  /* --- Section 2: shipping transparency --- */
+  .ryndix-ship { padding: 20px 20px 48px; --rs-accent:#1b6b4a; }
+  .ryndix-ship__inner { max-width: 980px; margin: 0 auto; }
+  .ryndix-ship__heading { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: center; }
+  .ryndix-ship__sub { margin: 0 0 28px; text-align: center; opacity: .75; }
+  .ryndix-ship__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .ryndix-ship__card { border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 22px 20px; }
+  .ryndix-ship__icon { font-size: 26px; line-height: 1; margin-bottom: 12px; }
+  .ryndix-ship__card-title { font-size: 17px; margin: 0 0 8px; }
+  .ryndix-ship__card-text { font-size: 14.5px; line-height: 1.55; opacity: .85; }
+  .ryndix-ship__footnote { font-size: 13px; opacity: .65; margin-top: 16px; text-align: center; }
+  /* --- Section 3: FAQ --- */
+  .ryndix-faq { padding: 20px 20px 56px; --rf-accent:#1b6b4a; }
+  .ryndix-faq__inner { max-width: 760px; margin: 0 auto; }
+  .ryndix-faq__heading { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: center; }
+  .ryndix-faq__sub { margin: 0 0 28px; text-align: center; opacity: .75; }
+  .ryndix-faq__item { border-bottom: 1px solid rgba(0,0,0,.12); }
+  .ryndix-faq__item:first-child { border-top: 1px solid rgba(0,0,0,.12); }
+  .ryndix-faq__q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px; font-weight: 600; font-size: 16.5px; cursor: pointer; list-style: none; }
+  .ryndix-faq__q::-webkit-details-marker { display: none; }
+  .ryndix-faq__chevron { color: var(--rf-accent); font-size: 24px; line-height: 1; transition: transform .2s ease; flex: none; }
+  .ryndix-faq__item[open ] .ryndix-faq__chevron { transform: rotate(90deg); }
+  .ryndix-faq__a { padding: 0 4px 20px; font-size: 15px; line-height: 1.6; opacity: .88; }
+  @media (max-width: 600px) {
+    .ryndix-compare, .ryndix-ship, .ryndix-faq { padding-left:14px; padding-right:14px; }
+    .ryndix-compare__table th, .ryndix-compare__table td { padding: 11px 10px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-bar"><strong>Demo</strong> — the 3 free sections with sample copy. On a real store, every word below is edited in the theme editor.</div>
+
+<div class="demo-label">Free section 1 · Comparison table</div>
+<section class="ryndix-compare">
+  <div class="ryndix-compare__inner">
+    <h2 class="ryndix-compare__heading">How it compares</h2>
+    <p class="ryndix-compare__sub">The details that matter, side by side.</p>
+    <div class="ryndix-compare__scroll">
+      <table class="ryndix-compare__table">
+        <thead>
+          <tr><th>Feature</th><th class="ryndix-compare__ours-head">Our product</th><th>Typical alternative</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Material</th><td class="ryndix-compare__ours"><span class="ryndix-compare__mark">&#10003;</span>[Your material]</td><td><span class="ryndix-compare__mark ryndix-compare__mark--no">&#8212;</span>[Typical material]</td></tr>
+          <tr><th scope="row">In the box</th><td class="ryndix-compare__ours"><span class="ryndix-compare__mark">&#10003;</span>[Everything included]</td><td><span class="ryndix-compare__mark ryndix-compare__mark--no">&#8212;</span>[Sold separately]</td></tr>
+          <tr><th scope="row">Warranty</th><td class="ryndix-compare__ours"><span class="ryndix-compare__mark">&#10003;</span>[Your warranty terms]</td><td>[Typical terms]</td></tr>
+          <tr><th scope="row">Support</th><td class="ryndix-compare__ours"><span class="ryndix-compare__mark">&#10003;</span>Replies within [X] business days</td><td>Varies</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ryndix-compare__footnote">Comparison based on publicly listed specifications of comparable products. Replace with your own checkable facts.</p>
+  </div>
+</section>
+
+<div class="demo-label">Free section 2 · Shipping &amp; duties transparency</div>
+<section class="ryndix-ship">
+  <div class="ryndix-ship__inner">
+    <h2 class="ryndix-ship__heading">Shipping, duties &amp; returns — no surprises</h2>
+    <p class="ryndix-ship__sub">What you pay at checkout, and what happens after.</p>
+    <div class="ryndix-ship__grid">
+      <div class="ryndix-ship__card"><div class="ryndix-ship__icon">&#128666;</div><h3 class="ryndix-ship__card-title">Delivery time</h3><div class="ryndix-ship__card-text">Orders ship within [X] business days. Typical delivery to [region] is [X–Y] business days after dispatch. Tracking link by email.</div></div>
+      <div class="ryndix-ship__card"><div class="ryndix-ship__icon">&#127758;</div><h3 class="ryndix-ship__card-title">Duties &amp; taxes</h3><div class="ryndix-ship__card-text">[Choose the line that is true for you: "Duties and taxes are included in the price for [regions] — nothing extra to pay on delivery." OR "Duties and taxes may be charged by your local customs and are the buyer's responsibility."]</div></div>
+      <div class="ryndix-ship__card"><div class="ryndix-ship__icon">&#8617;</div><h3 class="ryndix-ship__card-title">Returns</h3><div class="ryndix-ship__card-text">Changed your mind? Return unused items within [X] days of delivery. [State who pays return shipping.] Refunds go to your original payment method within [X] business days of us receiving the item.</div></div>
+      <div class="ryndix-ship__card"><div class="ryndix-ship__icon">&#128737;</div><h3 class="ryndix-ship__card-title">If it arrives damaged</h3><div class="ryndix-ship__card-text">Send us a photo within [X] days of delivery and we will [replace it / refund you — state your real policy].</div></div>
+    </div>
+    <p class="ryndix-ship__footnote">Replace every [bracketed] placeholder with your real terms before publishing.</p>
+  </div>
+</section>
+
+<div class="demo-label">Free section 3 · FAQ + FAQPage structured data</div>
+<section class="ryndix-faq">
+  <div class="ryndix-faq__inner">
+    <h2 class="ryndix-faq__heading">Frequently asked questions</h2>
+    <p class="ryndix-faq__sub">Straight answers, before you order.</p>
+    <div class="ryndix-faq__list">
+      <details class="ryndix-faq__item" open><summary class="ryndix-faq__q"><span>How long does shipping take?</span><span class="ryndix-faq__chevron">&#8250;</span></summary><div class="ryndix-faq__a">Orders ship within [X] business days. Typical delivery to [region] is [X–Y] business days after dispatch, and you will get a tracking link by email.</div></details>
+      <details class="ryndix-faq__item"><summary class="ryndix-faq__q"><span>Will I pay extra duties or taxes?</span><span class="ryndix-faq__chevron">&#8250;</span></summary><div class="ryndix-faq__a">[State your real terms: included in the price for [regions], or charged by local customs and payable by the buyer.]</div></details>
+      <details class="ryndix-faq__item"><summary class="ryndix-faq__q"><span>What if it is not right for me?</span><span class="ryndix-faq__chevron">&#8250;</span></summary><div class="ryndix-faq__a">You can return unused items within [X] days of delivery. [State who pays return shipping and how refunds are issued.]</div></details>
+      <details class="ryndix-faq__item"><summary class="ryndix-faq__q"><span>What is included in the box?</span><span class="ryndix-faq__chevron">&#8250;</span></summary><div class="ryndix-faq__a">[List exactly what is included, and anything shown in photos that is sold separately.]</div></details>
+    </div>
+  </div>
+</section>
+</body>
+</html>

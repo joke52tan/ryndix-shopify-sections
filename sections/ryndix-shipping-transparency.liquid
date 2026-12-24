@@ -1,0 +1,100 @@
+{% comment %}
+  Ryndix Shipping & Duties Transparency — free section
+  Install: Online Store > Themes > Edit code > Sections > Add a new section,
+  paste this whole file, save. Then in the theme editor, Add section >
+  "Ryndix Shipping Info" on any product page.
+
+  IMPORTANT — fill in your real numbers: every [bracketed] placeholder below
+  must be replaced with terms you can actually honor. Do not promise delivery
+  times you cannot meet, and do not say "no extra fees" unless your shipping
+  terms (e.g. DDP) really cover duties and taxes for that destination.
+  No app, no external scripts or fonts.
+{% endcomment %}
+
+<section class="ryndix-ship" style="--rs-accent: {{ section.settings.accent_color }};">
+  <div class="ryndix-ship__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ryndix-ship__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="ryndix-ship__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    <div class="ryndix-ship__grid">
+      {%- for block in section.blocks -%}
+        <div class="ryndix-ship__card" {{ block.shopify_attributes }}>
+          <div class="ryndix-ship__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'truck' -%}&#128666;
+              {%- when 'globe' -%}&#127758;
+              {%- when 'return' -%}&#8617;
+              {%- when 'shield' -%}&#128737;
+              {%- else -%}&#10003;
+            {%- endcase -%}
+          </div>
+          <h3 class="ryndix-ship__card-title">{{ block.settings.title | escape }}</h3>
+          <div class="ryndix-ship__card-text">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="ryndix-ship__footnote">{{ section.settings.footnote | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ryndix-ship { padding: 48px 20px; }
+  .ryndix-ship__inner { max-width: 980px; margin: 0 auto; }
+  .ryndix-ship__heading { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: center; }
+  .ryndix-ship__sub { margin: 0 0 28px; text-align: center; opacity: .75; }
+  .ryndix-ship__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .ryndix-ship__card { border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 22px 20px; }
+  .ryndix-ship__icon { font-size: 26px; line-height: 1; margin-bottom: 12px; color: var(--rs-accent); }
+  .ryndix-ship__card-title { font-size: 17px; margin: 0 0 8px; }
+  .ryndix-ship__card-text { font-size: 14.5px; line-height: 1.55; opacity: .85; }
+  .ryndix-ship__card-text p { margin: 0 0 8px; }
+  .ryndix-ship__footnote { font-size: 13px; opacity: .65; margin-top: 16px; text-align: center; }
+  @media (max-width: 600px) { .ryndix-ship { padding: 36px 14px; } }
+</style>
+
+{% schema %}
+{
+  "name": "Ryndix Shipping Info",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping, duties & returns — no surprises" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "What you pay at checkout, and what happens after." },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#1b6b4a" },
+    { "type": "textarea", "id": "footnote", "label": "Footnote", "default": "Replace every [bracketed] placeholder with your real terms before publishing." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Info card",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "truck", "label": "Truck" },
+          { "value": "globe", "label": "Globe" },
+          { "value": "return", "label": "Return arrow" },
+          { "value": "shield", "label": "Shield" },
+          { "value": "check", "label": "Check" }
+        ], "default": "truck" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Delivery time" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Orders ship within [X] business days. Typical delivery to [region] is [X–Y] business days after dispatch. You will get a tracking link by email.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ryndix Shipping Info",
+      "blocks": [
+        { "type": "card", "settings": { "icon": "truck", "title": "Delivery time", "text": "<p>Orders ship within [X] business days. Typical delivery to [region] is [X–Y] business days after dispatch. Tracking link by email.</p>" } },
+        { "type": "card", "settings": { "icon": "globe", "title": "Duties & taxes", "text": "<p>[Choose the line that is true for you: \"Duties and taxes are included in the price for [regions] — nothing extra to pay on delivery.\" OR \"Duties and taxes may be charged by your local customs and are the buyer's responsibility.\"]</p>" } },
+        { "type": "card", "settings": { "icon": "return", "title": "Returns", "text": "<p>Changed your mind? Return unused items within [X] days of delivery. [State who pays return shipping.] Refunds go to your original payment method within [X] business days of us receiving the item.</p>" } },
+        { "type": "card", "settings": { "icon": "shield", "title": "If it arrives damaged", "text": "<p>Send us a photo within [X] days of delivery and we will [replace it / refund you — state your real policy].</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,129 @@
+{% comment %}
+  Ryndix Compare Table — free section
+  Install: Online Store > Themes > Edit code > Sections > Add a new section,
+  paste this whole file, save. Then in the theme editor, Add section >
+  "Ryndix Compare Table" on any product page and edit the rows.
+  No app, no external scripts or fonts.
+
+  Compliance note: compare factual, checkable specs only (materials, size,
+  battery, what's in the box). Do NOT write medical or efficacy claims
+  (e.g. "relieves pain", "burns fat", "clinically proven") unless you hold
+  substantiation for your market. The sample rows below are placeholders.
+{% endcomment %}
+
+<section class="ryndix-compare" style="--rc-accent: {{ section.settings.accent_color }};">
+  <div class="ryndix-compare__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ryndix-compare__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="ryndix-compare__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+
+    <div class="ryndix-compare__scroll">
+      <table class="ryndix-compare__table">
+        <thead>
+          <tr>
+            <th scope="col" class="ryndix-compare__feature-head">{{ section.settings.feature_heading | escape }}</th>
+            <th scope="col" class="ryndix-compare__ours-head">{{ section.settings.ours_heading | escape }}</th>
+            <th scope="col">{{ section.settings.theirs_heading | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.feature | escape }}</th>
+              <td class="ryndix-compare__ours">
+                {%- if block.settings.ours_mark == 'yes' -%}
+                  <span class="ryndix-compare__mark" aria-label="Included">&#10003;</span>
+                {%- elsif block.settings.ours_mark == 'no' -%}
+                  <span class="ryndix-compare__mark ryndix-compare__mark--no" aria-label="Not included">&#8212;</span>
+                {%- endif -%}
+                {{ block.settings.ours_text | escape }}
+              </td>
+              <td>
+                {%- if block.settings.theirs_mark == 'yes' -%}
+                  <span class="ryndix-compare__mark" aria-label="Included">&#10003;</span>
+                {%- elsif block.settings.theirs_mark == 'no' -%}
+                  <span class="ryndix-compare__mark ryndix-compare__mark--no" aria-label="Not included">&#8212;</span>
+                {%- endif -%}
+                {{ block.settings.theirs_text | escape }}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="ryndix-compare__footnote">{{ section.settings.footnote | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .ryndix-compare { padding: 48px 20px; }
+  .ryndix-compare__inner { max-width: 860px; margin: 0 auto; }
+  .ryndix-compare__heading { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: center; }
+  .ryndix-compare__sub { margin: 0 0 28px; text-align: center; opacity: .75; }
+  .ryndix-compare__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ryndix-compare__table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
+  .ryndix-compare__table th, .ryndix-compare__table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.1); vertical-align: top; }
+  .ryndix-compare__table thead th { font-size: 16px; border-bottom: 2px solid rgba(0,0,0,.15); }
+  .ryndix-compare__ours-head { color: var(--rc-accent); }
+  .ryndix-compare__ours { background: color-mix(in srgb, var(--rc-accent) 7%, transparent); font-weight: 600; }
+  .ryndix-compare__mark { color: var(--rc-accent); font-weight: 700; margin-right: 6px; }
+  .ryndix-compare__mark--no { color: rgba(0,0,0,.35); }
+  .ryndix-compare__footnote { font-size: 13px; opacity: .65; margin-top: 14px; }
+  @media (max-width: 600px) {
+    .ryndix-compare { padding: 36px 14px; }
+    .ryndix-compare__table th, .ryndix-compare__table td { padding: 11px 10px; font-size: 14px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Ryndix Compare Table",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it compares" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "The details that matter, side by side." },
+    { "type": "text", "id": "feature_heading", "label": "First column heading", "default": "Feature" },
+    { "type": "text", "id": "ours_heading", "label": "Your product heading", "default": "Our product" },
+    { "type": "text", "id": "theirs_heading", "label": "Alternative heading", "default": "Typical alternative" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#1b6b4a" },
+    { "type": "textarea", "id": "footnote", "label": "Footnote", "default": "Comparison based on publicly listed specifications of comparable products. Replace with your own checkable facts." }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Material" },
+        { "type": "select", "id": "ours_mark", "label": "Your product mark", "options": [
+          { "value": "yes", "label": "Check" },
+          { "value": "no", "label": "Dash" },
+          { "value": "none", "label": "Text only" }
+        ], "default": "yes" },
+        { "type": "text", "id": "ours_text", "label": "Your product text", "default": "Your spec here" },
+        { "type": "select", "id": "theirs_mark", "label": "Alternative mark", "options": [
+          { "value": "yes", "label": "Check" },
+          { "value": "no", "label": "Dash" },
+          { "value": "none", "label": "Text only" }
+        ], "default": "no" },
+        { "type": "text", "id": "theirs_text", "label": "Alternative text", "default": "Typical spec" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ryndix Compare Table",
+      "blocks": [
+        { "type": "row", "settings": { "feature": "Material", "ours_mark": "yes", "ours_text": "[Your material]", "theirs_mark": "no", "theirs_text": "[Typical material]" } },
+        { "type": "row", "settings": { "feature": "In the box", "ours_mark": "yes", "ours_text": "[Everything included]", "theirs_mark": "no", "theirs_text": "[Sold separately]" } },
+        { "type": "row", "settings": { "feature": "Warranty", "ours_mark": "yes", "ours_text": "[Your warranty terms]", "theirs_mark": "none", "theirs_text": "[Typical terms]" } },
+        { "type": "row", "settings": { "feature": "Support", "ours_mark": "yes", "ours_text": "Replies within [X] business days", "theirs_mark": "none", "theirs_text": "Varies" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
